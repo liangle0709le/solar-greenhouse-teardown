@@ -578,6 +578,10 @@ export function createGreenhouse(clipPlane) {
     groups.opRoom.add(boxMesh(30.46, 30.46 + DIMS.stairWidth, 0, ht, dToZ(db), dToZ(da), matConcrete));
   }
 
+  // Smooth internal animation state for explode & cutaway (must be declared before syncAnchors)
+  let explodeCur = 0;
+  let cutXCur = 42;
+
   // 3D anchor points for HUD leader callouts (dynamically offset with exploded subsystems)
   const BASE_ANCHORS = {
     arch: {sub: 'film', pt: [-4, 3.35, dToZ(4.0)]},
@@ -599,10 +603,6 @@ export function createGreenhouse(clipPlane) {
     }
   };
   syncAnchors();
-
-  // Smooth internal animation state for explode & cutaway
-  let explodeCur = 0;
-  let cutXCur = 42;
 
   function updateBlanketGeometry(blanketOpen) {
     // uRoll moves from 0.02 (south foot, closed) to 0.93 (near ridge, fully open)
